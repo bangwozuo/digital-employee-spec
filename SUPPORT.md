@@ -14,8 +14,8 @@
 
 如果文档无法解决你的问题，请提交 Issue：
 
-- [Bug 报告](https://github.com/hermes-agent/digital-employee-spec/issues/new?template=bug_report.md)
-- [功能请求](https://github.com/hermes-agent/digital-employee-spec/issues/new?template=feature_request.md)
+- [Bug 报告](https://github.com/bangwozuo/digital-employee-spec/issues/new?template=bug_report.md)
+- [功能请求](https://github.com/bangwozuo/digital-employee-spec/issues/new?template=feature_request.md)
 
 ### 3. 常见问题
 

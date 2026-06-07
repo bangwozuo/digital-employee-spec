@@ -115,10 +115,10 @@ digital-employee-spec/
 
 ## 平台入口
 
-- **总入口**: [awesome-digital-employees-zh](https://github.com/hermes-agent/awesome-digital-employees-zh)
-- **分类体系**: [digital-employee-taxonomy](https://github.com/hermes-agent/digital-employee-taxonomy)
-- **技能市场**: [digital-employee-skills-zh](https://github.com/hermes-agent/digital-employee-skills-zh)
-- **连接器市场**: [digital-employee-connectors-zh](https://github.com/hermes-agent/digital-employee-connectors-zh)
+- **总入口**: [awesome-digital-employees-zh](https://github.com/bangwozuo/awesome-digital-employees-zh)
+- **分类体系**: [digital-employee-taxonomy](https://github.com/bangwozuo/digital-employee-taxonomy)
+- **技能市场**: [digital-employee-skills-zh](https://github.com/bangwozuo/digital-employee-skills-zh)
+- **连接器市场**: [digital-employee-connectors-zh](https://github.com/bangwozuo/digital-employee-connectors-zh)
 
 ---
 
