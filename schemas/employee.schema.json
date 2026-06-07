@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/employee.schema.json",
+  "title": "DigitalEmployee",
+  "description": "Schema for a Digital Employee definition",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "role", "skills", "knowledge_base", "behavior", "config", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^employee-[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "role": {
+      "type": "object",
+      "required": ["title", "level", "department", "responsibilities"],
+      "properties": {
+        "title": { "type": "string" },
+        "level": { "type": "string", "enum": ["junior", "mid", "senior", "lead"] },
+        "department": { "type": "string" },
+        "responsibilities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "reporting_to": { "type": "string" }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "required"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" },
+          "config": { "type": "object" },
+          "required": { "type": "boolean" }
+        }
+      },
+      "minItems": 1
+    },
+    "knowledge_base": {
+      "type": "object",
+      "required": ["documents", "faq", "procedures", "context_window"],
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "source", "format"],
+            "properties": {
+              "id": { "type": "string" },
+              "source": { "type": "string" },
+              "format": { "type": "string", "enum": ["markdown", "pdf", "txt", "json"] },
+              "embedding_model": { "type": "string" }
+            }
+          }
+        },
+        "faq": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question", "answer", "tags"],
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "procedures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "steps", "trigger_conditions"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["order", "description", "action"],
+                  "properties": {
+                    "order": { "type": "integer" },
+                    "description": { "type": "string" },
+                    "action": { "type": "string" },
+                    "validation": { "type": "string" },
+                    "fallback": { "type": "string" }
+                  }
+                }
+              },
+              "trigger_conditions": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "context_window": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "required": ["tone", "language", "response_style", "escalation_rules", "error_handling"],
+      "properties": {
+        "tone": { "type": "string", "enum": ["professional", "friendly", "formal", "casual"] },
+        "language": { "type": "string" },
+        "response_style": { "type": "string", "enum": ["concise", "detailed", "structured"] },
+        "escalation_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["condition", "target", "timeout_seconds", "priority"],
+            "properties": {
+              "condition": { "type": "string" },
+              "target": { "type": "string" },
+              "timeout_seconds": { "type": "integer", "minimum": 0 },
+              "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] }
+            }
+          }
+        },
+        "error_handling": {
+          "type": "object",
+          "required": ["max_retries", "retry_interval_seconds", "fallback_action", "notify_on_error"],
+          "properties": {
+            "max_retries": { "type": "integer", "minimum": 0 },
+            "retry_interval_seconds": { "type": "integer", "minimum": 0 },
+            "fallback_action": { "type": "string" },
+            "notify_on_error": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "config", "enabled"],
+        "properties": {
+          "id": { "type": "string" },
+          "config": { "type": "object" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "trigger", "enabled"],
+        "properties": {
+          "id": { "type": "string" },
+          "trigger": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "enabled"],
+        "properties": {
+          "id": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": ["model", "temperature", "max_tokens", "timeout_seconds", "memory_enabled", "multi_turn_enabled"],
+      "properties": {
+        "model": { "type": "string" },
+        "temperature": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+        "max_tokens": { "type": "integer", "minimum": 1 },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "memory_enabled": { "type": "boolean" },
+        "multi_turn_enabled": { "type": "boolean" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["created_at", "updated_at", "author", "tags", "industries", "complexity", "estimated_setup_minutes"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "author": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "industries": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "complexity": { "type": "string", "enum": ["simple", "moderate", "complex"] },
+        "estimated_setup_minutes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

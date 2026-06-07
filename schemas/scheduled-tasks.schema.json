@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/scheduled-tasks.schema.json",
+  "title": "ScheduledTask",
+  "description": "Schema for a Scheduled Task definition",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "trigger", "actions", "error_handling", "concurrency", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^scheduled-[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["type", "config", "timezone", "enabled"],
+      "properties": {
+        "type": { "type": "string", "enum": ["cron", "interval", "event", "api"] },
+        "config": {
+          "type": "object",
+          "properties": {
+            "cron_expression": { "type": "string" },
+            "interval_seconds": { "type": "integer", "minimum": 1 },
+            "interval_minutes": { "type": "integer", "minimum": 1 },
+            "interval_hours": { "type": "integer", "minimum": 1 },
+            "interval_days": { "type": "integer", "minimum": 1 },
+            "event_source": { "type": "string" },
+            "event_type": { "type": "string" },
+            "event_filter": { "type": "object" },
+            "api_endpoint": { "type": "string" },
+            "api_method": { "type": "string", "enum": ["POST", "GET"] }
+          }
+        },
+        "timezone": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "start_date": { "type": "string", "format": "date-time" },
+        "end_date": { "type": "string", "format": "date-time" }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["order", "type"],
+        "properties": {
+          "order": { "type": "integer" },
+          "type": { "type": "string", "enum": ["skill", "workflow", "connector", "notify", "transform", "branch"] },
+          "ref": { "type": "string" },
+          "config": { "type": "object" },
+          "input_mapping": { "type": "object" },
+          "output_mapping": { "type": "object" },
+          "condition": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          },
+          "parallel": { "type": "boolean" }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description", "check", "on_fail", "evaluation_point"],
+        "properties": {
+          "type": { "type": "string", "enum": ["pre_condition", "post_condition", "invariant"] },
+          "description": { "type": "string" },
+          "check": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          },
+          "on_fail": { "type": "string", "enum": ["skip", "abort", "notify", "continue"] },
+          "evaluation_point": { "type": "string", "enum": ["before_all", "before_each", "after_each", "after_all"] }
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger", "type", "target"],
+        "properties": {
+          "trigger": { "type": "string", "enum": ["on_start", "on_success", "on_failure", "on_skip", "on_timeout"] },
+          "type": { "type": "string", "enum": ["email", "sms", "app", "webhook", "connector"] },
+          "target": { "type": "string" },
+          "template": { "type": "string" },
+          "include_output": { "type": "boolean" },
+          "include_logs": { "type": "boolean" },
+          "throttle": {
+            "type": "object",
+            "required": ["enabled", "max_notifications_per_hour", "cooldown_minutes"],
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "max_notifications_per_hour": { "type": "integer", "minimum": 1 },
+              "cooldown_minutes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "error_handling": {
+      "type": "object",
+      "required": ["max_retries", "retry_interval_seconds", "retry_backoff", "on_failure", "timeout_seconds"],
+      "properties": {
+        "max_retries": { "type": "integer", "minimum": 0 },
+        "retry_interval_seconds": { "type": "integer", "minimum": 0 },
+        "retry_backoff": { "type": "string", "enum": ["fixed", "exponential", "linear"] },
+        "on_failure": { "type": "string", "enum": ["abort", "skip", "notify_and_continue", "degrade"] },
+        "fallback_action": { "type": "object" },
+        "escalation": {
+          "type": "object",
+          "required": ["enabled", "after_failures", "notify_targets"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "after_failures": { "type": "integer", "minimum": 1 },
+            "notify_targets": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "message": { "type": "string" }
+          }
+        },
+        "timeout_seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "concurrency": {
+      "type": "object",
+      "required": ["max_concurrent", "queue_enabled", "skip_if_running", "coalesce"],
+      "properties": {
+        "max_concurrent": { "type": "integer", "minimum": 1 },
+        "queue_enabled": { "type": "boolean" },
+        "queue_max_size": { "type": "integer", "minimum": 1 },
+        "skip_if_running": { "type": "boolean" },
+        "coalesce": { "type": "boolean" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["author", "created_at", "updated_at", "tags", "priority"],
+      "properties": {
+        "author": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "estimated_duration_seconds": { "type": "integer", "minimum": 0 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "resource_requirements": {
+          "type": "object",
+          "properties": {
+            "cpu_cores": { "type": "number", "minimum": 0 },
+            "memory_mb": { "type": "integer", "minimum": 1 },
+            "timeout_seconds": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    }
+  }
+}

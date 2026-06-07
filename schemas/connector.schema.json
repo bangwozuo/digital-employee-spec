@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/connector.schema.json",
+  "title": "BusinessConnector",
+  "description": "Schema for a Business Connector definition",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "platform", "authentication", "operations", "error_handling", "rate_limits", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^connector-[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "platform": {
+      "type": "object",
+      "required": ["name", "type", "website", "api_docs"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["ecommerce", "crm", "office", "social", "payment", "ai-model", "database", "messaging"] },
+        "website": { "type": "string", "format": "uri" },
+        "api_docs": { "type": "string", "format": "uri" },
+        "developer_portal": { "type": "string", "format": "uri" }
+      }
+    },
+    "authentication": {
+      "type": "object",
+      "required": ["type", "config_schema", "config_example"],
+      "properties": {
+        "type": { "type": "string", "enum": ["api_key", "oauth2", "basic_auth", "bearer_token", "custom"] },
+        "config_schema": { "type": "object" },
+        "config_example": { "type": "object" },
+        "token_refresh": {
+          "type": "object",
+          "required": ["enabled", "endpoint", "method", "interval_seconds", "expiry_buffer_seconds"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "endpoint": { "type": "string" },
+            "method": { "type": "string", "enum": ["POST", "GET"] },
+            "interval_seconds": { "type": "integer", "minimum": 1 },
+            "expiry_buffer_seconds": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "method", "path", "input_schema", "output_schema"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"] },
+          "path": { "type": "string", "pattern": "^/" },
+          "input_schema": { "type": "object" },
+          "output_schema": { "type": "object" },
+          "headers": { "type": "object" },
+          "query_params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "required", "type", "description"],
+              "properties": {
+                "name": { "type": "string" },
+                "required": { "type": "boolean" },
+                "type": { "type": "string", "enum": ["string", "number", "boolean", "array"] },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "body_template": { "type": "object" },
+          "pagination": {
+            "type": "object",
+            "required": ["type", "data_path"],
+            "properties": {
+              "type": { "type": "string", "enum": ["offset", "cursor", "page"] },
+              "offset_param": { "type": "string" },
+              "limit_param": { "type": "string" },
+              "cursor_param": { "type": "string" },
+              "total_path": { "type": "string" },
+              "data_path": { "type": "string" }
+            }
+          },
+          "retry_policy": {
+            "type": "object",
+            "required": ["max_retries", "backoff_type", "backoff_base_ms", "max_backoff_ms", "retry_on_status"],
+            "properties": {
+              "max_retries": { "type": "integer", "minimum": 0 },
+              "backoff_type": { "type": "string", "enum": ["fixed", "exponential", "linear"] },
+              "backoff_base_ms": { "type": "integer", "minimum": 1 },
+              "max_backoff_ms": { "type": "integer", "minimum": 1 },
+              "retry_on_status": {
+                "type": "array",
+                "items": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "webhooks": {
+      "type": "object",
+      "required": ["supported", "events"],
+      "properties": {
+        "supported": { "type": "boolean" },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "description", "payload_schema", "trigger_conditions"],
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "payload_schema": { "type": "object" },
+              "trigger_conditions": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "signature_verification": {
+          "type": "object",
+          "required": ["enabled", "header_name", "algorithm", "secret_config_key"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "header_name": { "type": "string" },
+            "algorithm": { "type": "string", "enum": ["hmac-sha256", "rsa-sha256"] },
+            "secret_config_key": { "type": "string" }
+          }
+        }
+      }
+    },
+    "error_handling": {
+      "type": "object",
+      "required": ["default_retry", "error_codes"],
+      "properties": {
+        "default_retry": {
+          "type": "object",
+          "required": ["max_retries", "backoff_type", "backoff_base_ms", "max_backoff_ms", "retry_on_status"],
+          "properties": {
+            "max_retries": { "type": "integer", "minimum": 0 },
+            "backoff_type": { "type": "string", "enum": ["fixed", "exponential", "linear"] },
+            "backoff_base_ms": { "type": "integer", "minimum": 1 },
+            "max_backoff_ms": { "type": "integer", "minimum": 1 },
+            "retry_on_status": {
+              "type": "array",
+              "items": { "type": "integer" }
+            }
+          }
+        },
+        "error_codes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["http_status", "description", "action"],
+            "properties": {
+              "http_status": { "type": "integer" },
+              "platform_code": { "type": "string" },
+              "description": { "type": "string" },
+              "action": { "type": "string", "enum": ["retry", "fail", "refresh_token", "notify"] }
+            }
+          }
+        },
+        "circuit_breaker": {
+          "type": "object",
+          "required": ["enabled", "failure_threshold", "recovery_timeout_seconds", "half_open_max_calls"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "failure_threshold": { "type": "integer", "minimum": 1 },
+            "recovery_timeout_seconds": { "type": "integer", "minimum": 1 },
+            "half_open_max_calls": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "rate_limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scope", "max_requests", "window_seconds"],
+        "properties": {
+          "scope": { "type": "string", "enum": ["global", "per_operation", "per_user"] },
+          "max_requests": { "type": "integer", "minimum": 1 },
+          "window_seconds": { "type": "integer", "minimum": 1 },
+          "burst_allowance": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["author", "created_at", "updated_at", "tags"],
+      "properties": {
+        "author": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tested_platform_versions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "documentation_url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}

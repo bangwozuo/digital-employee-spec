@@ -1,0 +1,157 @@
+{
+  "id": "workflow-order-fulfillment",
+  "name": "订单履约流程",
+  "version": "1.0.0",
+  "description": "从下单到发货的全自动处理",
+  "trigger": {
+    "type": "event",
+    "config": {
+      "event_source": "connector-taobao-open",
+      "event_type": "order_created"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "name": "开始",
+      "config": {},
+      "position": { "x": 0, "y": 0 }
+    },
+    {
+      "id": "validate-order",
+      "type": "skill",
+      "name": "验证订单",
+      "config": {
+        "skill_id": "skill-order-validation"
+      },
+      "position": { "x": 200, "y": 0 }
+    },
+    {
+      "id": "check-inventory",
+      "type": "condition",
+      "name": "库存检查",
+      "config": {
+        "conditions": [
+          {
+            "id": "in-stock",
+            "name": "有库存",
+            "condition": {
+              "field": "$.inventory_status",
+              "operator": "equals",
+              "value": "available"
+            },
+            "target_node_id": "process-payment"
+          },
+          {
+            "id": "out-of-stock",
+            "name": "无库存",
+            "condition": {
+              "field": "$.inventory_status",
+              "operator": "equals",
+              "value": "unavailable"
+            },
+            "target_node_id": "notify-stockout"
+          }
+        ]
+      },
+      "position": { "x": 400, "y": 0 }
+    },
+    {
+      "id": "process-payment",
+      "type": "connector",
+      "name": "处理支付",
+      "config": {
+        "connector_id": "connector-taobao-open",
+        "operation_id": "process_payment"
+      },
+      "position": { "x": 600, "y": -100 }
+    },
+    {
+      "id": "notify-stockout",
+      "type": "notify",
+      "name": "通知缺货",
+      "config": {
+        "notify_type": "email",
+        "notify_target": "inventory@example.com",
+        "notify_template": "订单 {{order_id}} 缺货"
+      },
+      "position": { "x": 600, "y": 100 }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "name": "结束",
+      "config": {},
+      "position": { "x": 800, "y": 0 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "validate-order"
+    },
+    {
+      "id": "e2",
+      "source": "validate-order",
+      "target": "check-inventory"
+    },
+    {
+      "id": "e3",
+      "source": "check-inventory",
+      "target": "process-payment",
+      "condition": {
+        "field": "$.inventory_status",
+        "operator": "equals",
+        "value": "available"
+      },
+      "label": "有库存"
+    },
+    {
+      "id": "e4",
+      "source": "check-inventory",
+      "target": "notify-stockout",
+      "condition": {
+        "field": "$.inventory_status",
+        "operator": "equals",
+        "value": "unavailable"
+      },
+      "label": "无库存"
+    },
+    {
+      "id": "e5",
+      "source": "process-payment",
+      "target": "end"
+    },
+    {
+      "id": "e6",
+      "source": "notify-stockout",
+      "target": "end"
+    }
+  ],
+  "variables": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "scope": "global"
+    },
+    {
+      "name": "inventory_status",
+      "type": "string",
+      "scope": "global"
+    }
+  ],
+  "error_handling": {
+    "default_action": "retry",
+    "max_retries": 3,
+    "retry_interval_seconds": 5
+  },
+  "metadata": {
+    "author": "Hermes Agent Team",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "tags": ["ecommerce", "order"],
+    "complexity": "moderate"
+  }
+}

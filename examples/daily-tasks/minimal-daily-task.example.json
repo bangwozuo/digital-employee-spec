@@ -1,0 +1,87 @@
+{
+  "id": "daily-sales-report",
+  "name": "每日销售报表",
+  "version": "1.0.0",
+  "description": "每日自动生成销售报表",
+  "schedule": {
+    "time": "09:00",
+    "timezone": "Asia/Shanghai",
+    "workdays_only": true,
+    "retry_window_minutes": 60,
+    "holidays": {
+      "skip_holidays": true,
+      "custom_holidays": ["2026-01-01", "2026-02-17"],
+      "custom_workdays": []
+    }
+  },
+  "actions": [
+    {
+      "order": 1,
+      "type": "connector",
+      "ref": "connector-taobao-open",
+      "config": {
+        "operation": "get_daily_sales"
+      }
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "ref": "skill-report-generation",
+      "config": {
+        "template": "daily_sales"
+      }
+    },
+    {
+      "order": 3,
+      "type": "notify",
+      "config": {
+        "type": "email",
+        "target": "manager@example.com"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "pre_condition",
+      "description": "确保数据源可用",
+      "check": {
+        "field": "$.connector_status",
+        "operator": "equals",
+        "value": "online"
+      },
+      "on_fail": "notify"
+    }
+  ],
+  "notifications": [
+    {
+      "trigger": "on_success",
+      "type": "email",
+      "target": "manager@example.com",
+      "include_output": true
+    },
+    {
+      "trigger": "on_failure",
+      "type": "email",
+      "target": "admin@example.com",
+      "include_output": false
+    }
+  ],
+  "error_handling": {
+    "max_retries": 3,
+    "retry_interval_minutes": 10,
+    "on_failure": "notify_and_continue",
+    "escalation": {
+      "enabled": true,
+      "after_failures": 3,
+      "notify_targets": ["admin@example.com"],
+      "message": "每日销售报表连续失败，请检查数据源"
+    }
+  },
+  "metadata": {
+    "author": "Hermes Agent Team",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "tags": ["report", "daily"],
+    "priority": "medium"
+  }
+}

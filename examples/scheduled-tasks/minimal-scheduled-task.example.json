@@ -1,0 +1,61 @@
+{
+  "id": "scheduled-weekly-inventory",
+  "name": "每周库存盘点",
+  "version": "1.0.0",
+  "description": "每周自动盘点库存并生成报告",
+  "trigger": {
+    "type": "cron",
+    "config": {
+      "cron_expression": "0 9 * * 1"
+    },
+    "timezone": "Asia/Shanghai",
+    "enabled": true,
+    "start_date": "2026-01-01T00:00:00Z"
+  },
+  "actions": [
+    {
+      "order": 1,
+      "type": "connector",
+      "ref": "connector-taobao-open",
+      "config": {
+        "operation": "get_inventory"
+      }
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "ref": "skill-inventory-analysis",
+      "config": {
+        "template": "weekly_inventory"
+      }
+    },
+    {
+      "order": 3,
+      "type": "notify",
+      "config": {
+        "type": "email",
+        "target": "inventory@example.com"
+      }
+    }
+  ],
+  "error_handling": {
+    "max_retries": 3,
+    "retry_interval_seconds": 300,
+    "retry_backoff": "fixed",
+    "on_failure": "notify_and_continue",
+    "timeout_seconds": 3600
+  },
+  "concurrency": {
+    "max_concurrent": 1,
+    "queue_enabled": false,
+    "skip_if_running": true,
+    "coalesce": true
+  },
+  "metadata": {
+    "author": "Hermes Agent Team",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "tags": ["inventory", "weekly"],
+    "priority": "medium"
+  }
+}

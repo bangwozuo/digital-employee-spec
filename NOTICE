@@ -1,0 +1,34 @@
+Hermes Agent / 数字员工平台 (Digital Employee Platform)
+Copyright 2024-2026 The Hermes Agent Contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+================================================================================
+ATTRIBUTIONS
+================================================================================
+
+This specification repository builds upon and references the following
+open standards and technologies:
+
+- JSON Schema (Draft 2020-12) — https://json-schema.org/
+- OpenAPI Specification 3.1 — https://spec.openapis.org/
+- YAML 1.2 — https://yaml.org/
+
+================================================================================
+TRADEMARKS
+================================================================================
+
+"Hermes Agent", "数字员工平台", "Digital Employee", "BusinessSkill",
+"BusinessConnector", "ScenarioWorkflow", "DigitalEmployeePackage",
+"PackageManifest", and related logos are trademarks of the Hermes Agent project.
+
+================================================================================
+ACKNOWLEDGMENTS
+================================================================================
+
+We acknowledge the foundational contributions of the open-source AI agent
+community, including but not limited to:
+
+- The LangChain / LangGraph ecosystem
+- The OpenAI, Anthropic, and open-source LLM communities
+- The JSON Schema specification community

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/marketplace.schema.json",
+  "title": "MarketplaceListing",
+  "description": "Schema for a Digital Employee Marketplace listing",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "type", "author", "license", "pricing", "manifest", "quality_report", "listing_metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "type": {
+      "type": "string",
+      "enum": ["package", "skill", "connector", "workflow", "solution"]
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "url": { "type": "string", "format": "uri" },
+        "organization": { "type": "string" }
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["model"],
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": ["free", "freemium", "subscription", "one_time", "usage_based", "enterprise"]
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "price", "currency", "period"],
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": "number", "minimum": 0 },
+              "currency": { "type": "string" },
+              "period": { "type": "string", "enum": ["monthly", "yearly", "one_time", "usage"] },
+              "features": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "limitations": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["format_version", "tags", "categories"],
+      "properties": {
+        "format_version": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "categories": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "platform_compatibility": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["platform", "min_version", "tested"],
+            "properties": {
+              "platform": { "type": "string" },
+              "min_version": { "type": "string" },
+              "max_version": { "type": "string" },
+              "tested": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "quality_report": {
+      "type": "object",
+      "required": ["overall_score", "test_coverage", "documentation_score"],
+      "properties": {
+        "overall_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "test_coverage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "documentation_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "last_evaluated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "listing_metadata": {
+      "type": "object",
+      "required": ["created_at", "updated_at", "status"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "published", "deprecated", "archived"] },
+        "featured": { "type": "boolean" },
+        "download_count": { "type": "integer", "minimum": 0 },
+        "rating_average": { "type": "number", "minimum": 0, "maximum": 5 },
+        "rating_count": { "type": "integer", "minimum": 0 },
+        "screenshots": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "demo_url": { "type": "string", "format": "uri" },
+        "documentation_url": { "type": "string", "format": "uri" },
+        "support_url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}

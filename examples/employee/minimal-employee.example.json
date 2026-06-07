@@ -1,0 +1,109 @@
+{
+  "id": "employee-ecommerce-customer-service",
+  "name": "电商客服专员",
+  "version": "1.0.0",
+  "description": "全自动电商客服，处理咨询、订单、售后",
+  "role": {
+    "title": "客服专员",
+    "level": "mid",
+    "department": "customer-service",
+    "responsibilities": ["售前咨询", "订单查询", "售后处理"]
+  },
+  "skills": [
+    {
+      "id": "skill-product-recommendation",
+      "required": true
+    },
+    {
+      "id": "skill-order-tracking",
+      "required": true
+    }
+  ],
+  "knowledge_base": {
+    "documents": [
+      {
+        "id": "doc-return-policy",
+        "source": "./knowledge/documents/return-policy.md",
+        "format": "markdown"
+      }
+    ],
+    "faq": [
+      {
+        "question": "如何申请退货？",
+        "answer": "在订单详情页点击'申请退货'按钮，填写退货原因并提交。",
+        "tags": ["return", "order"]
+      }
+    ],
+    "procedures": [
+      {
+        "id": "proc-refund",
+        "name": "退款流程",
+        "steps": [
+          {
+            "order": 1,
+            "description": "确认订单状态",
+            "action": "check_order_status"
+          },
+          {
+            "order": 2,
+            "description": "验证退款条件",
+            "action": "validate_refund_conditions"
+          }
+        ],
+        "trigger_conditions": ["用户申请退款"]
+      }
+    ],
+    "context_window": 8000
+  },
+  "behavior": {
+    "tone": "friendly",
+    "language": "zh-CN",
+    "response_style": "structured",
+    "escalation_rules": [
+      {
+        "condition": "用户要求人工客服",
+        "target": "human-agent",
+        "timeout_seconds": 30,
+        "priority": "high"
+      }
+    ],
+    "error_handling": {
+      "max_retries": 3,
+      "retry_interval_seconds": 5,
+      "fallback_action": "notify_human",
+      "notify_on_error": ["admin@example.com"]
+    }
+  },
+  "connectors": [
+    {
+      "id": "connector-taobao-open",
+      "config": {},
+      "enabled": true
+    }
+  ],
+  "workflows": [
+    {
+      "id": "workflow-order-fulfillment",
+      "trigger": "event",
+      "enabled": true
+    }
+  ],
+  "tasks": [],
+  "config": {
+    "model": "gpt-4o",
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "timeout_seconds": 30,
+    "memory_enabled": true,
+    "multi_turn_enabled": true
+  },
+  "metadata": {
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "author": "Hermes Agent Team",
+    "tags": ["ecommerce", "customer-service"],
+    "industries": ["ecommerce-retail"],
+    "complexity": "moderate",
+    "estimated_setup_minutes": 30
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/workflow.schema.json",
+  "title": "ScenarioWorkflow",
+  "description": "Schema for a Scenario Workflow definition",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "trigger", "nodes", "edges", "variables", "error_handling", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^workflow-[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["type", "config"],
+      "properties": {
+        "type": { "type": "string", "enum": ["event", "schedule", "manual", "webhook", "api"] },
+        "config": {
+          "type": "object",
+          "properties": {
+            "event_source": { "type": "string" },
+            "event_type": { "type": "string" },
+            "schedule": { "type": "string" },
+            "webhook_path": { "type": "string" },
+            "api_endpoint": { "type": "string" }
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "config"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["start", "end", "skill", "connector", "condition", "parallel", "wait", "human_review", "sub_workflow", "transform", "notify"]
+          },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "config": { "type": "object" },
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "condition": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "scope"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["string", "number", "boolean", "object", "array"] },
+          "default": {},
+          "description": { "type": "string" },
+          "scope": { "type": "string", "enum": ["global", "node", "branch"] }
+        }
+      }
+    },
+    "error_handling": {
+      "type": "object",
+      "required": ["default_action", "max_retries", "retry_interval_seconds"],
+      "properties": {
+        "default_action": { "type": "string", "enum": ["retry", "skip", "abort", "fallback"] },
+        "fallback_node_id": { "type": "string" },
+        "max_retries": { "type": "integer", "minimum": 0 },
+        "retry_interval_seconds": { "type": "integer", "minimum": 0 },
+        "on_error_notify": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["author", "created_at", "updated_at", "tags", "complexity"],
+      "properties": {
+        "author": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "estimated_duration_seconds": { "type": "integer", "minimum": 0 },
+        "complexity": { "type": "string", "enum": ["simple", "moderate", "complex"] },
+        "industries": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

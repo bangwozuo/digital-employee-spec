@@ -1,0 +1,85 @@
+{
+  "id": "connector-taobao-open",
+  "name": "淘宝开放平台连接器",
+  "version": "1.0.0",
+  "description": "连接淘宝开放平台 API",
+  "platform": {
+    "name": "淘宝开放平台",
+    "type": "ecommerce",
+    "website": "https://open.taobao.com",
+    "api_docs": "https://open.taobao.com/doc.htm"
+  },
+  "authentication": {
+    "type": "api_key",
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "app_key": { "type": "string" },
+        "app_secret": { "type": "string" }
+      },
+      "required": ["app_key", "app_secret"]
+    },
+    "config_example": {
+      "app_key": "your_app_key",
+      "app_secret": "your_app_secret"
+    }
+  },
+  "operations": [
+    {
+      "id": "get_order",
+      "name": "查询订单",
+      "description": "根据订单 ID 查询订单详情",
+      "method": "GET",
+      "path": "/order/{order_id}",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string" }
+        },
+        "required": ["order_id"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string" },
+          "status": { "type": "string" },
+          "total_amount": { "type": "number" }
+        }
+      }
+    }
+  ],
+  "error_handling": {
+    "default_retry": {
+      "max_retries": 3,
+      "backoff_type": "exponential",
+      "backoff_base_ms": 1000,
+      "max_backoff_ms": 30000,
+      "retry_on_status": [500, 502, 503]
+    },
+    "error_codes": [
+      {
+        "http_status": 401,
+        "description": "认证失败",
+        "action": "fail"
+      },
+      {
+        "http_status": 429,
+        "description": "请求过于频繁",
+        "action": "retry"
+      }
+    ]
+  },
+  "rate_limits": [
+    {
+      "scope": "global",
+      "max_requests": 1000,
+      "window_seconds": 3600
+    }
+  ],
+  "metadata": {
+    "author": "Hermes Agent Team",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "tags": ["ecommerce", "taobao"]
+  }
+}

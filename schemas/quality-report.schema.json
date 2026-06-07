@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/quality-report.schema.json",
+  "title": "QualityReport",
+  "description": "Schema for a Quality Report definition",
+  "type": "object",
+  "required": ["overall_score", "test_coverage", "documentation_score", "security_scan", "performance_baseline", "last_evaluated_at"],
+  "properties": {
+    "overall_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Overall quality score from 0 to 100"
+    },
+    "test_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Test coverage percentage"
+    },
+    "documentation_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Documentation completeness score from 0 to 100"
+    },
+    "security_scan": {
+      "type": "object",
+      "required": ["status", "issues", "scanner_version"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "warning", "failed"]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["severity", "description", "location"],
+            "properties": {
+              "severity": {
+                "type": "string",
+                "enum": ["critical", "high", "medium", "low", "info"]
+              },
+              "description": { "type": "string" },
+              "location": { "type": "string" },
+              "remediation": { "type": "string" }
+            }
+          }
+        },
+        "scanner_version": { "type": "string" }
+      }
+    },
+    "performance_baseline": {
+      "type": "object",
+      "required": ["avg_response_time_ms", "p95_response_time_ms", "throughput_rps", "memory_usage_mb", "tested_at"],
+      "properties": {
+        "avg_response_time_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p95_response_time_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "throughput_rps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memory_usage_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tested_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "last_evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evaluator": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "environment": { "type": "string" }
+      }
+    }
+  }
+}

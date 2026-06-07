@@ -1,0 +1,30 @@
+{
+  "overall_score": 85,
+  "test_coverage": 78,
+  "documentation_score": 90,
+  "security_scan": {
+    "status": "passed",
+    "issues": [
+      {
+        "severity": "low",
+        "description": "示例配置中包含占位符 API Key",
+        "location": "connectors/connector-taobao-open.json",
+        "remediation": "确保生产环境使用真实凭证"
+      }
+    ],
+    "scanner_version": "1.0.0"
+  },
+  "performance_baseline": {
+    "avg_response_time_ms": 1200,
+    "p95_response_time_ms": 2500,
+    "throughput_rps": 10,
+    "memory_usage_mb": 256,
+    "tested_at": "2026-06-06T00:00:00Z"
+  },
+  "last_evaluated_at": "2026-06-06T00:00:00Z",
+  "evaluator": {
+    "name": "hermes-quality-gate",
+    "version": "2.1.0",
+    "environment": "ci"
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "id": "ecommerce-customer-service-employee",
+  "name": "电商客服员工包",
+  "version": "1.0.0",
+  "description": "处理售前咨询、订单查询、售后退换货的全自动电商客服",
+  "author": {
+    "name": "Hermes Agent Team",
+    "email": "team@hermes-agent.example.com",
+    "organization": "Hermes Agent"
+  },
+  "license": "Apache-2.0",
+  "manifest": {
+    "format_version": "2.1.0",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "platform_compatibility": [
+      {
+        "platform": "hermes-agent",
+        "min_version": "2.0.0",
+        "tested": true
+      }
+    ],
+    "dependencies": [],
+    "tags": ["ecommerce", "customer-service", "automated"],
+    "categories": ["ecommerce-retail", "customer-service"],
+    "entry_points": [
+      {
+        "type": "employee",
+        "ref": "employee-ecommerce-customer-service",
+        "description": "主客服员工"
+      }
+    ]
+  },
+  "employees": [
+    {
+      "id": "employee-ecommerce-customer-service",
+      "name": "电商客服专员",
+      "version": "1.0.0",
+      "description": "全自动电商客服，处理咨询、订单、售后",
+      "role": {
+        "title": "客服专员",
+        "level": "mid",
+        "department": "customer-service",
+        "responsibilities": ["售前咨询", "订单查询", "售后处理"]
+      },
+      "skills": [
+        {
+          "id": "skill-product-recommendation",
+          "required": true
+        },
+        {
+          "id": "skill-order-tracking",
+          "required": true
+        }
+      ],
+      "knowledge_base": {
+        "documents": [],
+        "faq": [],
+        "procedures": [],
+        "context_window": 8000
+      },
+      "behavior": {
+        "tone": "friendly",
+        "language": "zh-CN",
+        "response_style": "structured",
+        "escalation_rules": [],
+        "error_handling": {
+          "max_retries": 3,
+          "retry_interval_seconds": 5,
+          "fallback_action": "notify_human",
+          "notify_on_error": ["admin@example.com"]
+        }
+      },
+      "connectors": [
+        {
+          "id": "connector-taobao-open",
+          "config": {},
+          "enabled": true
+        }
+      ],
+      "workflows": [
+        {
+          "id": "workflow-order-fulfillment",
+          "trigger": "event",
+          "enabled": true
+        }
+      ],
+      "tasks": [],
+      "config": {
+        "model": "gpt-4o",
+        "temperature": 0.7,
+        "max_tokens": 2000,
+        "timeout_seconds": 30,
+        "memory_enabled": true,
+        "multi_turn_enabled": true
+      },
+      "metadata": {
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "author": "Hermes Agent Team",
+        "tags": ["ecommerce", "customer-service"],
+        "industries": ["ecommerce-retail"],
+        "complexity": "moderate",
+        "estimated_setup_minutes": 30
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-product-recommendation",
+      "name": "商品推荐",
+      "version": "1.0.0",
+      "description": "基于用户画像的商品推荐技能",
+      "category": "ecommerce-retail",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "query": { "type": "string" }
+        },
+        "required": ["query"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product_id": { "type": "string" },
+                "product_name": { "type": "string" },
+                "confidence": { "type": "number" }
+              }
+            }
+          }
+        },
+        "required": ["recommendations"]
+      },
+      "execution": {
+        "type": "llm-prompt",
+        "runtime": "prompt-only",
+        "prompt_template": "根据用户查询推荐商品：{{query}}",
+        "timeout_seconds": 10,
+        "max_retries": 2
+      },
+      "dependencies": [],
+      "examples": [
+        {
+          "name": "基本推荐",
+          "input": { "query": "适合夏天的连衣裙" },
+          "output": { "recommendations": [{ "product_id": "123", "product_name": "碎花连衣裙", "confidence": 0.95 }] }
+        }
+      ],
+      "tests": [
+        {
+          "name": "推荐非空",
+          "input": { "query": "测试" },
+          "assertions": [
+            {
+              "path": "$.recommendations",
+              "operator": "exists",
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "author": "Hermes Agent Team",
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "tags": ["ecommerce", "recommendation"],
+        "complexity": "simple"
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "id": "connector-taobao-open",
+      "name": "淘宝开放平台连接器",
+      "version": "1.0.0",
+      "description": "连接淘宝开放平台 API",
+      "platform": {
+        "name": "淘宝开放平台",
+        "type": "ecommerce",
+        "website": "https://open.taobao.com",
+        "api_docs": "https://open.taobao.com/doc.htm"
+      },
+      "authentication": {
+        "type": "api_key",
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "app_key": { "type": "string" },
+            "app_secret": { "type": "string" }
+          },
+          "required": ["app_key", "app_secret"]
+        },
+        "config_example": {
+          "app_key": "your_app_key",
+          "app_secret": "your_app_secret"
+        }
+      },
+      "operations": [
+        {
+          "id": "get_order",
+          "name": "查询订单",
+          "description": "根据订单 ID 查询订单详情",
+          "method": "GET",
+          "path": "/order/{order_id}",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "order_id": { "type": "string" }
+            },
+            "required": ["order_id"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "order_id": { "type": "string" },
+              "status": { "type": "string" },
+              "total_amount": { "type": "number" }
+            }
+          }
+        }
+      ],
+      "error_handling": {
+        "default_retry": {
+          "max_retries": 3,
+          "backoff_type": "exponential",
+          "backoff_base_ms": 1000,
+          "max_backoff_ms": 30000,
+          "retry_on_status": [500, 502, 503]
+        },
+        "error_codes": []
+      },
+      "rate_limits": [
+        {
+          "scope": "global",
+          "max_requests": 1000,
+          "window_seconds": 3600
+        }
+      ],
+      "metadata": {
+        "author": "Hermes Agent Team",
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "tags": ["ecommerce", "taobao"]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "workflow-order-fulfillment",
+      "name": "订单履约流程",
+      "version": "1.0.0",
+      "description": "从下单到发货的全自动处理",
+      "trigger": {
+        "type": "event",
+        "config": {
+          "event_source": "connector-taobao-open",
+          "event_type": "order_created"
+        }
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "name": "开始",
+          "config": {}
+        },
+        {
+          "id": "validate-order",
+          "type": "skill",
+          "name": "验证订单",
+          "config": {
+            "skill_id": "skill-order-validation"
+          }
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "name": "结束",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "target": "validate-order"
+        },
+        {
+          "id": "e2",
+          "source": "validate-order",
+          "target": "end"
+        }
+      ],
+      "variables": [],
+      "error_handling": {
+        "default_action": "retry",
+        "max_retries": 3,
+        "retry_interval_seconds": 5
+      },
+      "metadata": {
+        "author": "Hermes Agent Team",
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "tags": ["ecommerce", "order"],
+        "complexity": "simple"
+      }
+    }
+  ],
+  "daily_tasks": [
+    {
+      "id": "daily-sales-report",
+      "name": "每日销售报表",
+      "version": "1.0.0",
+      "description": "每日自动生成销售报表",
+      "schedule": {
+        "time": "09:00",
+        "timezone": "Asia/Shanghai",
+        "workdays_only": true,
+        "retry_window_minutes": 60
+      },
+      "actions": [
+        {
+          "order": 1,
+          "type": "connector",
+          "ref": "connector-taobao-open",
+          "config": {
+            "operation": "get_daily_sales"
+          }
+        },
+        {
+          "order": 2,
+          "type": "notify",
+          "config": {
+            "type": "email",
+            "target": "manager@example.com"
+          }
+        }
+      ],
+      "error_handling": {
+        "max_retries": 3,
+        "retry_interval_minutes": 10,
+        "on_failure": "notify_and_continue"
+      },
+      "metadata": {
+        "author": "Hermes Agent Team",
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "tags": ["report", "daily"],
+        "priority": "medium"
+      }
+    }
+  ],
+  "scheduled_tasks": [
+    {
+      "id": "scheduled-weekly-inventory",
+      "name": "每周库存盘点",
+      "version": "1.0.0",
+      "description": "每周自动盘点库存并生成报告",
+      "trigger": {
+        "type": "cron",
+        "config": {
+          "cron_expression": "0 9 * * 1"
+        },
+        "timezone": "Asia/Shanghai",
+        "enabled": true
+      },
+      "actions": [
+        {
+          "order": 1,
+          "type": "connector",
+          "ref": "connector-taobao-open"
+        }
+      ],
+      "error_handling": {
+        "max_retries": 3,
+        "retry_interval_seconds": 300,
+        "retry_backoff": "fixed",
+        "on_failure": "notify_and_continue",
+        "timeout_seconds": 3600
+      },
+      "concurrency": {
+        "max_concurrent": 1,
+        "queue_enabled": false,
+        "skip_if_running": true,
+        "coalesce": true
+      },
+      "metadata": {
+        "author": "Hermes Agent Team",
+        "created_at": "2026-06-06T00:00:00Z",
+        "updated_at": "2026-06-06T00:00:00Z",
+        "tags": ["inventory", "weekly"],
+        "priority": "medium"
+      }
+    }
+  ],
+  "quality_report": {
+    "overall_score": 85,
+    "test_coverage": 78,
+    "documentation_score": 90,
+    "security_scan": {
+      "status": "passed",
+      "issues": [],
+      "scanner_version": "1.0.0"
+    },
+    "performance_baseline": {
+      "avg_response_time_ms": 1200,
+      "p95_response_time_ms": 2500,
+      "throughput_rps": 10,
+      "memory_usage_mb": 256,
+      "tested_at": "2026-06-06T00:00:00Z"
+    },
+    "last_evaluated_at": "2026-06-06T00:00:00Z"
+  }
+}

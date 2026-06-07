@@ -1,0 +1,60 @@
+{
+  "id": "listing-ecommerce-customer-service",
+  "name": "电商客服员工包",
+  "version": "1.0.0",
+  "description": "处理售前咨询、订单查询、售后退换货的全自动电商客服",
+  "type": "package",
+  "author": {
+    "name": "Hermes Agent Team",
+    "email": "team@hermes-agent.example.com",
+    "organization": "Hermes Agent"
+  },
+  "license": "Apache-2.0",
+  "pricing": {
+    "model": "free",
+    "tiers": [
+      {
+        "name": "社区版",
+        "price": 0,
+        "currency": "CNY",
+        "period": "one_time",
+        "features": ["基础客服", "订单查询", "售后处理"],
+        "limitations": ["不支持多店铺", "无 SLA 保障"]
+      }
+    ]
+  },
+  "manifest": {
+    "format_version": "2.1.0",
+    "tags": ["ecommerce", "customer-service", "automated"],
+    "categories": ["ecommerce-retail", "customer-service"],
+    "platform_compatibility": [
+      {
+        "platform": "hermes-agent",
+        "min_version": "2.0.0",
+        "tested": true
+      }
+    ]
+  },
+  "quality_report": {
+    "overall_score": 85,
+    "test_coverage": 78,
+    "documentation_score": 90,
+    "last_evaluated_at": "2026-06-06T00:00:00Z"
+  },
+  "listing_metadata": {
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "status": "published",
+    "featured": false,
+    "download_count": 1280,
+    "rating_average": 4.5,
+    "rating_count": 86,
+    "screenshots": [
+      "https://example.com/screenshots/1.png",
+      "https://example.com/screenshots/2.png"
+    ],
+    "demo_url": "https://example.com/demo",
+    "documentation_url": "https://example.com/docs",
+    "support_url": "https://example.com/support"
+  }
+}

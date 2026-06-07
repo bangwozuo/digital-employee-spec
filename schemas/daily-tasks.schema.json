@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes-agent.dev/schemas/daily-tasks.schema.json",
+  "title": "DailyTask",
+  "description": "Schema for a Daily Task definition",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "schedule", "actions", "error_handling", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^daily-[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?(?:\\+([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*))?$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["time", "timezone", "workdays_only", "retry_window_minutes"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$"
+        },
+        "timezone": { "type": "string" },
+        "workdays_only": { "type": "boolean" },
+        "retry_window_minutes": { "type": "integer", "minimum": 0 },
+        "holidays": {
+          "type": "object",
+          "required": ["skip_holidays"],
+          "properties": {
+            "skip_holidays": { "type": "boolean" },
+            "holiday_calendar": { "type": "string" },
+            "custom_holidays": {
+              "type": "array",
+              "items": { "type": "string", "format": "date" }
+            },
+            "custom_workdays": {
+              "type": "array",
+              "items": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["order", "type"],
+        "properties": {
+          "order": { "type": "integer" },
+          "type": { "type": "string", "enum": ["skill", "workflow", "connector", "notify", "transform"] },
+          "ref": { "type": "string" },
+          "config": { "type": "object" },
+          "input_mapping": { "type": "object" },
+          "output_mapping": { "type": "object" },
+          "condition": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description", "check", "on_fail"],
+        "properties": {
+          "type": { "type": "string", "enum": ["pre_condition", "post_condition"] },
+          "description": { "type": "string" },
+          "check": {
+            "type": "object",
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": { "type": "string" },
+              "operator": { "type": "string", "enum": ["equals", "not_equals", "contains", "gt", "lt", "exists", "regex"] },
+              "value": {}
+            }
+          },
+          "on_fail": { "type": "string", "enum": ["skip", "abort", "notify"] }
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger", "type", "target"],
+        "properties": {
+          "trigger": { "type": "string", "enum": ["on_start", "on_success", "on_failure", "on_skip"] },
+          "type": { "type": "string", "enum": ["email", "sms", "app", "webhook", "connector"] },
+          "target": { "type": "string" },
+          "template": { "type": "string" },
+          "include_output": { "type": "boolean" }
+        }
+      }
+    },
+    "error_handling": {
+      "type": "object",
+      "required": ["max_retries", "retry_interval_minutes", "on_failure"],
+      "properties": {
+        "max_retries": { "type": "integer", "minimum": 0 },
+        "retry_interval_minutes": { "type": "integer", "minimum": 0 },
+        "on_failure": { "type": "string", "enum": ["abort", "skip", "notify_and_continue"] },
+        "fallback_action": { "type": "object" },
+        "escalation": {
+          "type": "object",
+          "required": ["enabled", "after_failures", "notify_targets"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "after_failures": { "type": "integer", "minimum": 1 },
+            "notify_targets": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "message": { "type": "string" }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["author", "created_at", "updated_at", "tags", "priority"],
+      "properties": {
+        "author": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "estimated_duration_minutes": { "type": "integer", "minimum": 0 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] }
+      }
+    }
+  }
+}

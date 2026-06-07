@@ -1,0 +1,80 @@
+{
+  "id": "skill-product-recommendation",
+  "name": "商品推荐",
+  "version": "1.0.0",
+  "description": "基于用户画像的商品推荐技能",
+  "category": "ecommerce-retail",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "string" },
+      "query": { "type": "string" },
+      "context": { "type": "object" }
+    },
+    "required": ["query"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product_id": { "type": "string" },
+            "product_name": { "type": "string" },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "required": ["product_id", "product_name", "confidence"]
+        }
+      },
+      "reasoning": { "type": "string" }
+    },
+    "required": ["recommendations"]
+  },
+  "execution": {
+    "type": "llm-prompt",
+    "runtime": "prompt-only",
+    "prompt_template": "根据用户查询推荐商品：{{query}}",
+    "timeout_seconds": 10,
+    "max_retries": 2
+  },
+  "dependencies": [],
+  "examples": [
+    {
+      "name": "基本推荐",
+      "input": { "query": "适合夏天的连衣裙" },
+      "output": {
+        "recommendations": [
+          { "product_id": "123", "product_name": "碎花连衣裙", "confidence": 0.95 }
+        ],
+        "reasoning": "用户搜索夏季连衣裙，推荐热销款"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "推荐非空",
+      "input": { "query": "测试" },
+      "assertions": [
+        {
+          "path": "$.recommendations",
+          "operator": "exists",
+          "expected": true
+        },
+        {
+          "path": "$.recommendations[0].confidence",
+          "operator": "type",
+          "expected": "number"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "author": "Hermes Agent Team",
+    "created_at": "2026-06-06T00:00:00Z",
+    "updated_at": "2026-06-06T00:00:00Z",
+    "tags": ["ecommerce", "recommendation"],
+    "complexity": "simple"
+  }
+}
