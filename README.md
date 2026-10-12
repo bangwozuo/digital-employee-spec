@@ -13,6 +13,7 @@
 |------|------|------|
 | **规范文档** | 9份核心概念规范 | [`specs/`](./specs/) |
 | **JSON Schema** | 9份验证Schema | [`schemas/`](./schemas/) |
+| **分类体系** | 行业 / 岗位 / 技能 / 连接器 / 标签的合法取值 | [`taxonomy/`](./taxonomy/) |
 | **最小示例** | 各概念的最小可运行示例 | [`examples/`](./examples/) |
 | **规则文档** | 命名、目录、贡献、导入等规则 | [`docs/`](./docs/) |
 
@@ -86,6 +87,12 @@ digital-employee-spec/
 │   ├── scheduled-tasks/
 │   ├── quality-report/
 │   └── marketplace/
+├── taxonomy/                                    # 分类体系（合法取值来源）
+│   ├── industries/                              # 行业分类
+│   ├── roles/                                   # 岗位定义
+│   ├── skills/skill-categories.yaml             # 技能大类
+│   ├── connectors/connector-categories.yaml     # 连接器平台分类
+│   └── tags/tag-groups.yaml                     # 通用标签组
 └── docs/                                        # 规则与指南
     ├── naming-rules.md
     ├── directory-rules.md
@@ -116,9 +123,11 @@ digital-employee-spec/
 ## 平台入口
 
 - **总入口**: [awesome-digital-employees-zh](https://github.com/bangwozuo/awesome-digital-employees-zh)
-- **分类体系**: [digital-employee-taxonomy](https://github.com/bangwozuo/digital-employee-taxonomy)
-- **技能市场**: [digital-employee-skills-zh](https://github.com/bangwozuo/digital-employee-skills-zh)
-- **连接器市场**: [digital-employee-connectors-zh](https://github.com/bangwozuo/digital-employee-connectors-zh)
+- **员工总目录**: [digital-employees-hub-zh](https://github.com/bangwozuo/digital-employees-hub-zh)
+- **官网**: [bangwozuo.github.io](https://bangwozuo.github.io)
+- **分类体系**: [`taxonomy/`](./taxonomy/)（原独立仓库 `digital-employee-taxonomy` 已并入本仓）
+
+> 说明：早期生态的 `digital-employee-taxonomy` / `-manifest` / `-quality-gates` / `-skills-zh` / `-connectors-zh` / `-workflows-zh` / `-examples` / `-solution-packs-zh` / `-teams-zh` / `-schedules-zh` / `-marketplace-spec` / `-devkit` / `digital-employees-zh` 等仓库已归档下线，其规范内容统一收敛到本仓 [`specs/`](./specs/) + [`schemas/`](./schemas/) + [`docs/`](./docs/) + [`taxonomy/`](./taxonomy/)。
 
 ---
 

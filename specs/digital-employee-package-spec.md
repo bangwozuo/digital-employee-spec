@@ -129,7 +129,7 @@ PackageManifest:
   platform_compatibility: PlatformCompatibility[]
   dependencies: Dependency[]
   tags: string[]
-  categories: string[]       # 引用 digital-employee-taxonomy 分类 ID
+  categories: string[]       # 引用 taxonomy/ 分类 ID
   entry_points: EntryPoint[]
 ```
 
@@ -239,7 +239,7 @@ PerformanceBaseline:
 3. `employees` 数组长度 >= 1
 4. `manifest.format_version` 必须与本规范版本兼容
 5. `quality_report.overall_score` 必须在 0-100 范围内
-6. 所有引用的 `categories` 必须存在于 [digital-employee-taxonomy](../digital-employee-taxonomy) 中
+6. 所有引用的 `categories` 必须存在于 [taxonomy](../taxonomy/) 中
 7. 所有内部引用（如 `EntryPoint.ref`）必须指向本包内存在的元素
 
 ## 示例

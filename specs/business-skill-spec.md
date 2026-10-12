@@ -45,7 +45,7 @@ BusinessSkill:
 ### `category`
 
 - **类型**: `string`
-- **说明**: 引用 [digital-employee-taxonomy](../digital-employee-taxonomy) 中的技能分类
+- **说明**: 引用 [分类体系 taxonomy](../taxonomy/) 中的技能分类
 - **示例**: `ecommerce-retail`, `automation-office`, `customer-service`
 
 ### `input_schema`

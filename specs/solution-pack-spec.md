@@ -45,7 +45,7 @@ SolutionPack:
 ### `industry`
 
 - **类型**: `string`
-- **说明**: 引用 [digital-employee-taxonomy](../digital-employee-taxonomy) 中的行业分类
+- **说明**: 引用 [分类体系 taxonomy](../taxonomy/) 中的行业分类
 - **示例**: `ecommerce-retail`, `tech-outsourcing`, `content-marketing`
 
 ### `target_audience`
@@ -273,7 +273,7 @@ SolutionMetadata:
 ## 验证规则
 
 1. `id` 必须以 `solution-` 开头
-2. `industry` 必须是 [digital-employee-taxonomy](../digital-employee-taxonomy) 中定义的有效行业
+2. `industry` 必须是 [taxonomy](../taxonomy/) 中定义的有效行业
 3. `package_base.package_id` 必须可解析
 4. `customizations` 中所有引用的 ID 必须在基础包或本包中存在
 5. `target_audience.company_size` 必须是预定义值之一

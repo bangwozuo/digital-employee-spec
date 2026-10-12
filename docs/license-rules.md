@@ -8,19 +8,13 @@
 
 | 仓库 | 推荐许可证 | 说明 |
 |------|-----------|------|
+| digital-employee-spec | Apache-2.0 | 规范文档 + 分类体系（`taxonomy/`），专利保护 |
 | awesome-digital-employees-zh | CC-BY-4.0 | 精选目录，知识共享 |
-| digital-employee-spec | Apache-2.0 | 规范文档，专利保护 |
-| digital-employee-taxonomy | CC-BY-4.0 | 分类体系，知识共享 |
-| digital-employee-manifest | Apache-2.0 | 清单规范，专利保护 |
-| digital-employee-skills-zh | Apache-2.0 / MIT | 技能代码，宽松许可 |
-| digital-employee-connectors-zh | Apache-2.0 / MIT | 连接器代码，宽松许可 |
-| digital-employee-workflows-zh | Apache-2.0 / MIT | 工作流代码，宽松许可 |
-| digital-employee-examples | Apache-2.0 / MIT | 示例代码，宽松许可 |
-| digital-employee-solution-packs-zh | 视内容而定 | 解决方案包，按内容选择 |
-| digital-employee-teams-zh | Apache-2.0 | 团队编排，专利保护 |
-| digital-employee-schedules-zh | Apache-2.0 / MIT | 调度系统，宽松许可 |
-| digital-employee-quality-gates | Apache-2.0 | 质量门禁，专利保护 |
-| digital-employee-marketplace-spec | Apache-2.0 | 市场规范，专利保护 |
+| digital-employees-hub-zh | CC-BY-4.0 | 员工总目录与演示视频索引，知识共享 |
+| bangwozuo.github.io | CC-BY-4.0 | 生态官网，知识共享 |
+| 数字员工资产包仓（25 个 · `<role>-zh`） | Apache-2.0 / MIT | 业务技能与场景工作流代码，宽松许可 |
+
+> 早期生态的 `digital-employee-taxonomy` / `-manifest` / `-quality-gates` / `-skills-zh` / `-connectors-zh` / `-workflows-zh` / `-examples` / `-solution-packs-zh` / `-teams-zh` / `-schedules-zh` / `-marketplace-spec` / `-devkit` / `digital-employees-zh` 等仓库已归档下线，其中仍具规范效力的内容（分类体系、清单、质量门禁、市场规范等）已并入 `digital-employee-spec`，按本行 Apache-2.0 执行。
 
 ## 资产包许可证规则
 
@@ -71,6 +65,7 @@ CC-BY-4.0   ← 不兼容代码许可证 →  Apache-2.0（需分别授权）
 
 | 版本 | 日期 | 变更 |
 |------|------|------|
+| 2.2.0 | 2026-10-12 | 仓库矩阵收敛为当前生态 4 类仓库；分类体系并入 spec 仓 |
 | 2.1.0 | 2026-06-06 | 增加 solution-packs 许可证建议 |
 | 2.0.0 | 2025-12-01 | 重构为 DigitalEmployee 概念许可证规则 |
 | 1.0.0 | 2025-06-01 | 初始版本 |

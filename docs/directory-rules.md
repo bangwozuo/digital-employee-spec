@@ -99,32 +99,23 @@ digital-employee-spec/
     └── platform-import-rules.md
 ```
 
-## 分类仓库目录结构
+## 分类体系目录结构
+
+分类体系已并入本仓 `taxonomy/` 目录（原独立仓库 `digital-employee-taxonomy` 已归档下线）。
 
 ```
-digital-employee-taxonomy/
-├── README.md
-├── LICENSE
-├── NOTICE
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── SUPPORT.md
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
-│   └── PULL_REQUEST_TEMPLATE.md
+taxonomy/
+├── README.md                          # 分类体系说明
 ├── industries/                        # 行业分类
 │   └── <industry-id>.yaml
 ├── roles/                             # 岗位定义
 │   └── <role-id>.yaml
 ├── skills/                            # 技能分类
-│   └── <skill-category-id>.yaml
+│   └── skill-categories.yaml
 ├── connectors/                        # 连接器平台分类
-│   └── <connector-category-id>.yaml
+│   └── connector-categories.yaml
 └── tags/                              # 通用标签
-    └── <tag-group-id>.yaml
+    └── tag-groups.yaml
 ```
 
 ## 目录命名规则
@@ -146,6 +137,7 @@ digital-employee-taxonomy/
 
 | 版本 | 日期 | 变更 |
 |------|------|------|
+| 2.2.0 | 2026-10-12 | 分类体系由独立仓库并入本仓 `taxonomy/` |
 | 2.1.0 | 2026-06-06 | 增加 assets/ 目录 |
 | 2.0.0 | 2025-12-01 | 重构为 DigitalEmployee 概念目录 |
 | 1.0.0 | 2025-06-01 | 初始版本 |
